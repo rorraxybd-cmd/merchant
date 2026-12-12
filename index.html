@@ -1,1 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Merchant Portal - Rorraxy</title>
+<link rel="icon" type="image/png" href="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root {
+  --bg: #000000;
+  --card: #08080e;
+  --gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+  --shimmer: linear-gradient(110deg, #bf953f 0%, #fcf6ba 20%, #b38728 40%, #fff8d6 50%, #aa771c 65%, #fcf6ba 85%, #bf953f 100%);
+  --gold-solid: #d4af37;
+  --pink: #ff2a85;
+  --pink-grad: linear-gradient(135deg, #ff2a85 0%, #ff479b 100%);
+  --white: #ffffff;
+  --gray: #9ca3af;
+  --font: 'Poppins', sans-serif;
+}
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #000000;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 14px 96px 14px;
+  text-transform: uppercase;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.shimmer-text, .gold-title {
+  font-weight: 800;
+  background: var(--shimmer);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+.portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 4px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  background: #000000;
+  border-radius: 12px;
+}
+
+.soft-card {
+  background: linear-gradient(160deg, #0b0b12 0%, #06060a 100%);
+  border-radius: 18px;
+  padding: 20px 16px;
+  width: 100%;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
+  animation: fadeIn 0.24s ease-out;
+}
+
+.card-heading {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  border-radius: 12px;
+  padding: 9px 14px;
+  color: #d1d5db;
+  font-weight: 800;
+  font-size: 0.68rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.tab-btn.active {
+  background: var(--gold);
+  color: #000000;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+.metric-box {
+  background: linear-gradient(155deg, #0e0e18 0%, #08080e 100%);
+  border-radius: 16px;
+  padding: 15px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+
+.metric-label {
+  font-size: 0.58rem;
+  color: var(--gray);
+  font-weight: 700;
+}
+
+.metric-val {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.req-star {
+  color: var(--pink);
+  margin-left: 2px;
+}
+
+.input-field, .select-field, textarea.input-field {
+  width: 100%;
+  background: #0e0e16;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 13px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-family: var(--font);
+  outline: none;
+  text-transform: none;
+}
+
+.input-field:focus, .select-field:focus, textarea.input-field:focus {
+  background: #131320;
+  box-shadow: 0 0 0 1.5px rgba(212, 175, 55, 0.35);
+}
+
+.upload-zone {
+  background: rgba(212, 175, 55, 0.05);
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.thumb-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.thumb-card {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101018;
+}
+
+.thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.btn-gold {
+  background: var(--shimmer);
+  background-size: 220% auto;
+  animation: goldShimmer 3.5s ease-in-out infinite;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  color: #000000;
+  font-weight: 800;
+  font-size: 0.72rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-transform: uppercase;
+}
+
+.btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-pink {
+  background: var(--pink-grad);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.7rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.btn-soft {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 11px;
+  padding: 9px 13px;
+  color: #e5e7eb;
+  font-weight: 700;
+  font-size: 0.68rem;
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.pill-pending { background: rgba(250, 204, 21, 0.14); color: #facc15; }
+.pill-approved { background: rgba(74, 222, 128, 0.14); color: #4ade80; }
+.pill-locked { background: rgba(212, 175, 55, 0.16); color: #fcf6ba; }
+.pill-draft { background: rgba(156, 163, 175, 0.14); color: #d1d5db; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.data-table th, .data-table td {
+  padding: 11px 10px;
+  text-align: left;
+}
+
+.data-table th {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--gold-solid);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.data-table td {
+  text-transform: none;
+  color: #f3f4f6;
+}
+
+.qr-label-card {
+  background: linear-gradient(155deg, #10101b 0%, #07070c 100%);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.qr-box-white {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 12px;
+  display: inline-flex;
+}
+
+.code-highlight {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fcf6ba;
+  letter-spacing: 1.5px;
+  font-family: monospace;
+}
+
+.chat-box {
+  background: #06060b;
+  border-radius: 14px;
+  padding: 12px;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chat-msg {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  text-transform: none;
+  font-size: 0.74rem;
+}
+
+.chat-msg.mine {
+  background: rgba(212, 175, 55, 0.12);
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+  z-index: 9990;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-panel {
+  background: #090910;
+  border-radius: 18px;
+  padding: 18px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.toast-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0d0d16;
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.24s ease;
+  z-index: 99999;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+
+.toast-bar.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.turnstile-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+@media print {
+  body { background: #ffffff; color: #000000; padding: 0; }
+  .no-print { display: none !important; }
+  .qr-label-card { background: #ffffff; color: #000000; }
+  .code-highlight { color: #000000; }
+}
+</style>
+</head>
+<body>
+<div class="main-container">
+  <header class="portal-header no-print">
+    <div class="brand-group">
+      <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/rorraxyfree/rorraxy.png" alt="Rorraxy" class="brand-logo">
+      <div>
+        <h1 class="shimmer-text" style="font-size:1.12rem;letter-spacing:1px">MERCHANT PORTAL</h1>
+        <p style="font-size:0.64rem;color:var(--gray);text-transform:none">Products, Website API &amp; QR Parcel Dispatch</p>
+      </div>
+    </div>
+    <div id="sessionActions" style="display:none;align-items:center;gap:8px;flex-wrap:wrap">
+      <span id="merchantBadge" class="pill pill-pending">PENDING</span>
+      <button type="button" class="btn-soft" onclick="refreshAllMerchantData()"><i class="fa-solid fa-rotate"></i> SYNC</button>
+      <button type="button" class="btn-soft" onclick="logoutMerchant()"><i class="fa-solid fa-right-from-bracket"></i> LOGOUT</button>
+    </div>
+  </header>
+
+  <!-- TWO-STEP VERIFICATION LOGIN -->
+  <section id="authSection" class="soft-card no-print">
+    <div class="card-heading">
+      <span class="shimmer-text"><i class="fa-solid fa-shield-halved"></i> TWO-STEP VERIFICATION &amp; MERCHANT APPLY</span>
+      <span style="font-size:0.62rem;color:var(--gray);text-transform:none">Email + Mobile + 6-Digit Code</span>
+    </div>
+
+    <div id="stepRequestBox">
+      <form class="form-grid" onsubmit="requestMerchantCode(event)">
+        <div class="form-group">
+          <label>EMAIL ADDRESS<span class="req-star">*</span></label>
+          <input type="email" id="authEmail" class="input-field" placeholder="merchant@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>MOBILE NUMBER<span class="req-star">*</span></label>
+          <input type="tel" id="authMobile" class="input-field" placeholder="+8801700000000" required>
+        </div>
+        <div class="form-group">
+          <label>BUSINESS / FB PAGE NAME</label>
+          <input type="text" id="authBusiness" class="input-field" placeholder="Your Store or FB Page">
+        </div>
+        <div class="form-group">
+          <label>PICKUP ZONE</label>
+          <select id="authZone" class="select-field">
+            <option value="Rangpur">Rangpur</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Chattogram">Chattogram</option>
+            <option value="Sylhet">Sylhet</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Khulna">Khulna</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>PICKUP ADDRESS</label>
+          <input type="text" id="authPickupAddr" class="input-field" placeholder="Shop / House / Area / Thana">
+        </div>
+        <div class="form-group full">
+          <div class="turnstile-wrap">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYVWyF9x23SfIId" data-theme="dark"></div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <button type="submit" id="sendCodeBtn" class="btn-gold" style="width:100%;padding:12px">
+            SEND 6-DIGIT VERIFICATION CODE <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="stepVerifyBox" style="display:none;max-width:420px;margin:0 auto">
+      <p style="font-size:0.72rem;color:#d1d5db;text-transform:none;text-align:center;margin-bottom:10px">
+        Enter 6-digit code for <strong id="verifyTargetEmail" style="color:#fcf6ba"></strong>
+      </p>
+      <form onsubmit="verifyMerchantCode(event)" style="display:flex;flex-direction:column;gap:10px">
+        <input type="text" id="verifyCodeInput" class="input-field" maxlength="6" pattern="[0-9]*" inputmode="numeric" placeholder="000000" required style="text-align:center;letter-spacing:6px;font-size:1.15rem;font-weight:800">
+        <button type="submit" id="verifyCodeBtn" class="btn-gold" style="width:100%;padding:12px">
+          VERIFY &amp; OPEN PORTAL <i class="fa-solid fa-check"></i>
+        </button>
+        <button type="button" class="btn-soft" onclick="backToRequestStep()">BACK</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ACTIVE MERCHANT WORKSPACE -->
+  <div id="merchantWorkspace" style="display:none;flex-direction:column;gap:14px">
+    <section class="stats-row no-print">
+      <div class="metric-box">
+        <span class="metric-label">MERCHANT ID</span>
+        <span class="metric-val gold-title" id="mIdVal" style="font-size:0.95rem">--</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">PRODUCTS</span>
+        <span class="metric-val" id="mProductCount">0</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">LOCKED PARCELS</span>
+        <span class="metric-val" id="mLockedParcels" style="color:#fcf6ba">0</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">DELIVERED</span>
+        <span class="metric-val" id="mDeliveredParcels" style="color:#4ade80">0</span>
+      </div>
+    </section>
+
+    <div class="tab-strip no-print">
+      <button type="button" class="tab-btn active" id="tabBtnDispatch" onclick="switchMerchantTab('dispatch')"><i class="fa-solid fa-qrcode"></i> QR DISPATCH &amp; CHAT</button>
+      <button type="button" class="tab-btn" id="tabBtnProducts" onclick="switchMerchantTab('products')"><i class="fa-solid fa-box-open"></i> UPLOAD &amp; PRODUCTS</button>
+      <button type="button" class="tab-btn" id="tabBtnApi" onclick="switchMerchantTab('api')"><i class="fa-solid fa-key"></i> PROFILE &amp; API</button>
+    </div>
+
+    <!-- TAB 1: QR DISPATCH & MANAGER CHAT -->
+    <div id="pane-dispatch" style="display:flex;flex-direction:column;gap:14px">
+      <section class="soft-card no-print">
+        <div class="card-heading">
+          <span class="shimmer-text"><i class="fa-solid fa-qrcode"></i> CREATE PARCEL &amp; GENERATE CODE</span>
+          <span style="font-size:0.62rem;color:#4ade80;text-transform:none">Print QR or write code on package</span>
+        </div>
+        <form id="createParcelForm" class="form-grid" onsubmit="createMerchantParcel(event)">
+          <div class="form-group">
+            <label>CUSTOMER NAME<span class="req-star">*</span></label>
+            <input type="text" id="pCustomerName" class="input-field" placeholder="Customer Name" required>
+          </div>
+          <div class="form-group">
+            <label>CUSTOMER MOBILE<span class="req-star">*</span></label>
+            <input type="tel" id="pCustomerPhone" class="input-field" placeholder="017xxxxxxxx" required>
+          </div>
+          <div class="form-group">
+            <label>PICKUP ZONE<span class="req-star">*</span></label>
+            <input type="text" id="pPickupZone" class="input-field" value="Rangpur" required>
+          </div>
+          <div class="form-group">
+            <label>DELIVERY ZONE<span class="req-star">*</span></label>
+            <input type="text" id="pDeliveryZone" class="input-field" value="Rangpur" required>
+          </div>
+          <div class="form-group">
+            <label>COD AMOUNT (BDT)<span class="req-star">*</span></label>
+            <input type="number" step="0.01" min="0" id="pCodAmount" class="input-field" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <label>ITEMS SUMMARY</label>
+            <input type="text" id="pItemsSummary" class="input-field" placeholder="Product items">
+          </div>
+          <div class="form-group full">
+            <label>FULL DELIVERY ADDRESS<span class="req-star">*</span></label>
+            <input type="text" id="pAddress" class="input-field" placeholder="Village/Ward, Road, Thana, District" required>
+          </div>
+          <div class="form-group full">
+            <button type="submit" id="genCodeBtn" class="btn-gold" style="width:100%;padding:12px">
+              GENERATE QR &amp; TRACKING CODE <i class="fa-solid fa-barcode"></i>
+            </button>
+          </div>
+        </form>
+
+        <div id="activeQrCard" class="qr-label-card" style="display:none">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <div id="qrCanvasContainer" class="qr-box-white"></div>
+            <div>
+              <div style="font-size:0.58rem;color:var(--gray);font-weight:700">PRINT OR WRITE THIS CODE ON PARCEL</div>
+              <div id="activeTrackingCode" class="code-highlight">RRX-0000-000000</div>
+              <div id="activeRouteBadge" style="font-size:0.64rem;color:#4ade80;margin-top:4px;font-weight:700">ROUTE: LOCAL</div>
+              <div id="activeCustomerSummary" style="font-size:0.72rem;color:#e5e7eb;text-transform:none;margin-top:2px"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <button type="button" id="lockParcelBtn" class="btn-pink" onclick="lockAndDispatchActiveParcel()">
+              <i class="fa-solid fa-lock"></i> LOCK &amp; SEND TO MANAGER
+            </button>
+            <button type="button" class="btn-soft" onclick="window.print()">
+              <i class="fa-solid fa-print"></i> PRINT LABEL
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="soft-card no-print">
+        <div class="card-heading">
+          <span class="shimmer-text"><i class="fa-solid fa-boxes-packing"></i> MY PARCELS &amp; MANAGER CHAT</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>CODE</th>
+                <th>CUSTOMER</th>
+                <th>ROUTE</th>
+                <th>COD</th>
+                <th>STATUS &amp; HOLDER</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="merchantShipmentsBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--gray);padding:16px">NO PARCELS YET</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: UPLOAD & MANAGE PRODUCTS -->
+    <div id="pane-products" style="display:none;flex-direction:column;gap:14px">
+      <section class="soft-card">
+        <div class="card-heading">
+          <span class="shimmer-text"><i class="fa-solid fa-cloud-arrow-up"></i> UPLOAD PRODUCT</span>
+          <span style="font-size:0.62rem;color:#fcf6ba;font-family:monospace" id="autoSkuBadge">SKU: AUTO</span>
+        </div>
+        <form class="form-grid" onsubmit="publishMerchantProduct(event)">
+          <div class="form-group">
+            <label>MODE<span class="req-star">*</span></label>
+            <select id="prodMode" class="select-field" onchange="toggleWholesaleFields()">
+              <option value="retail">RETAIL</option>
+              <option value="wholesale">WHOLESALE</option>
+              <option value="both">BOTH</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>CATEGORY<span class="req-star">*</span></label>
+            <select id="prodCategory" class="select-field">
+              <option value="watches">WATCHES</option>
+              <option value="jewelry">JEWELRY</option>
+              <option value="bracelets">BRACELETS</option>
+              <option value="clocks">CLOCKS</option>
+              <option value="lamps-lighting">LAMPS &amp; LIGHTING</option>
+              <option value="wall-art-decor">WALL ART &amp; DECOR</option>
+              <option value="luxury-gifts">LUXURY GIFTS</option>
+              <option value="accessories">ACCESSORIES</option>
+              <option value="cloth">CLOTH</option>
+              <option value="sports">SPORTS</option>
+              <option value="pottery-clay">POTTERY &amp; CLAY</option>
+              <option value="shoes">SHOES</option>
+              <option value="element">ELEMENT</option>
+              <option value="tools-machine">TOOLS &amp; MACHINE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>RETAIL / SAMPLE PRICE (USD $)<span class="req-star">*</span></label>
+            <input type="number" step="0.01" min="0.01" id="prodRetailUsd" class="input-field" placeholder="19.99" required>
+          </div>
+          <div class="form-group">
+            <label>DISCOUNT %</label>
+            <input type="number" min="0" max="95" id="prodDiscount" class="input-field" value="0">
+          </div>
+          <div class="form-group w-tier" style="display:none">
+            <label>100+ PCS PRICE (USD $)</label>
+            <input type="number" step="0.01" min="0" id="prodWholesale100" class="input-field" value="0">
+          </div>
+          <div class="form-group w-tier" style="display:none">
+            <label>300+ PCS PRICE (USD $)</label>
+            <input type="number" step="0.01" min="0" id="prodWholesale300" class="input-field" value="0">
+          </div>
+          <div class="form-group full">
+            <label>PRODUCT TITLE<span class="req-star">*</span></label>
+            <input type="text" id="prodTitle" class="input-field" maxlength="250" placeholder="Enter product title" required>
+          </div>
+          <div class="form-group full">
+            <label>PRODUCT DESCRIPTION<span class="req-star">*</span></label>
+            <textarea id="prodDesc" class="input-field" rows="3" placeholder="Enter product details" required></textarea>
+          </div>
+          <div class="form-group full">
+            <div id="prodImageThumbs" class="thumb-strip"></div>
+            <label class="upload-zone">
+              <i class="fa-solid fa-images" style="font-size:1.3rem;color:#fcf6ba"></i>
+              <span id="prodUploadLabel" style="font-size:0.7rem;font-weight:800;color:#fcf6ba">UPLOAD PRODUCT IMAGES (WEBP)</span>
+              <input type="file" accept="image/*" multiple style="display:none" onchange="uploadMerchantProductImages(event)">
+            </label>
+          </div>
+          <div class="form-group full">
+            <button type="submit" id="pubProdBtn" class="btn-gold" style="width:100%;padding:12px">
+              PUBLISH PRODUCT <i class="fa-solid fa-check"></i>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="soft-card">
+        <div class="card-heading">
+          <span class="shimmer-text"><i class="fa-solid fa-list"></i> MY PUBLISHED PRODUCTS</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>TITLE</th>
+                <th>CATEGORY</th>
+                <th>RETAIL ($ / AUTO ৳)</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="merchantProductsBody">
+              <tr><td colspan="5" style="text-align:center;color:var(--gray);padding:16px">NO PRODUCTS YET</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: PROFILE & API ACCESS -->
+    <div id="pane-api" style="display:none;flex-direction:column;gap:14px">
+      <section class="soft-card">
+        <div class="card-heading">
+          <span class="shimmer-text"><i class="fa-solid fa-key"></i> MERCHANT PROFILE &amp; WEBSITE API ACCESS</span>
+          <span id="apiStatusPill" class="pill pill-pending">API PENDING APPROVAL</span>
+        </div>
+        <form class="form-grid" onsubmit="saveMerchantApplication(event)">
+          <div class="form-group">
+            <label>BUSINESS / FB PAGE NAME<span class="req-star">*</span></label>
+            <input type="text" id="mBusinessName" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label>OWNER NAME<span class="req-star">*</span></label>
+            <input type="text" id="mOwnerName" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label>PICKUP ZONE<span class="req-star">*</span></label>
+            <input type="text" id="mPickupZone" class="input-field" value="Rangpur" required>
+          </div>
+          <div class="form-group">
+            <label>WEBSITE URL (IF ANY)</label>
+            <input type="url" id="mWebsiteUrl" class="input-field" placeholder="https://yourstore.com">
+          </div>
+          <div class="form-group">
+            <label>PICKUP ADDRESS<span class="req-star">*</span></label>
+            <input type="text" id="mPickupAddress" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label>RETURN ADDRESS<span class="req-star">*</span></label>
+            <input type="text" id="mReturnAddress" class="input-field" required>
+          </div>
+          <div class="form-group full" style="background:rgba(212,175,55,0.05);padding:12px;border-radius:12px">
+            <div style="font-size:0.64rem;font-weight:700;color:#fcf6ba;margin-bottom:4px">
+              API KEY PREFIX: <span id="mApiPrefix">NOT ISSUED YET</span> • RATE LIMIT: <span id="mRateLimit">120/HR</span>
+            </div>
+            <p style="font-size:0.68rem;color:#9ca3af;text-transform:none">
+              Once Admin approves your profile, your website can POST to <code>/api/courier/dispatch</code> with <code>action: "api_create_shipment"</code> and <code>X-API-Key</code> header.
+            </p>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn-gold" style="width:100%">
+              SAVE MERCHANT PROFILE <i class="fa-solid fa-floppy-disk"></i>
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGER PARCEL CHAT MODAL -->
+<div id="chatModal" class="modal-backdrop">
+  <div class="modal-panel">
+    <div class="card-heading" style="margin-bottom:10px">
+      <span class="shimmer-text"><i class="fa-solid fa-comments"></i> MANAGER CHAT: <span id="chatTrackingCode"></span></span>
+      <button type="button" class="btn-soft" onclick="closeChatModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="chatMessagesList" class="chat-box"></div>
+    <form onsubmit="sendParcelMessage(event)" style="display:flex;gap:8px">
+      <input type="text" id="chatInput" class="input-field" placeholder="Write message to Manager..." required>
+      <button type="submit" class="btn-gold"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+</div>
+
+<div id="toastBar" class="toast-bar"></div>
+
+<script>
+const STORAGE_TOKEN_KEY = 'rorraxy_courier_session_token';
+const STORAGE_USER_KEY = 'rorraxy_courier_user';
+const BDT_RATE = 120;
+
+let sessionToken = localStorage.getItem(STORAGE_TOKEN_KEY) || '';
+let currentUser = null;
+let currentDraftCode = '';
+let activeChatCode = '';
+let shipmentsCache = [];
+let merchantProductsCache = [];
+let productImages = [];
+let autoProdSku = '';
+
+function getApiBase() {
+  const origin = window.location.origin;
+  if (!origin || origin === 'null' || window.location.protocol === 'file:' || window.location.protocol === 'blob:') {
+    return 'https://rorraxy.com';
+  }
+  return origin;
+}
+
+function showToast(msg, ok = true) {
+  const bar = document.getElementById('toastBar');
+  bar.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-exclamation'}" style="color:${ok ? '#4ade80' : '#ff2a85'}"></i> <span>${msg}</span>`;
+  bar.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => bar.classList.remove('show'), 3000);
+}
+
+async function apiFetch(path, options = {}) {
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+  if (sessionToken) headers['Authorization'] = `Bearer ${sessionToken}`;
+  const resp = await fetch(`${getApiBase()}${path}`, Object.assign({}, options, { headers, cache: 'no-store' }));
+  return resp.json();
+}
+
+function generateAutoSku() {
+  const prefix = (currentUser?.account_id || 'MRC').replace(/[^A-Z0-9]/gi, '').slice(0, 4).toUpperCase() || 'MRC';
+  const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+  autoProdSku = `${prefix}-${rand}`;
+  const el = document.getElementById('autoSkuBadge');
+  if (el) el.innerText = `SKU: ${autoProdSku}`;
+  return autoProdSku;
+}
+
+function switchMerchantTab(tabName) {
+  ['dispatch', 'products', 'api'].forEach((t) => {
+    document.getElementById(`pane-${t}`).style.display = t === tabName ? 'flex' : 'none';
+  });
+  document.getElementById('tabBtnDispatch').classList.toggle('active', tabName === 'dispatch');
+  document.getElementById('tabBtnProducts').classList.toggle('active', tabName === 'products');
+  document.getElementById('tabBtnApi').classList.toggle('active', tabName === 'api');
+}
+
+function toggleWholesaleFields() {
+  const mode = document.getElementById('prodMode').value;
+  const showW = mode === 'wholesale' || mode === 'both';
+  document.querySelectorAll('.w-tier').forEach((el) => {
+    el.style.display = showW ? 'flex' : 'none';
+  });
+}
+
+async function requestMerchantCode(ev) {
+  ev.preventDefault();
+  const email = document.getElementById('authEmail').value.trim().toLowerCase();
+  const mobile = document.getElementById('authMobile').value.trim();
+  const businessName = document.getElementById('authBusiness').value.trim();
+  const pickupZone = document.getElementById('authZone').value;
+  const pickupAddress = document.getElementById('authPickupAddr').value.trim();
+  const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || '';
+
+  const btn = document.getElementById('sendCodeBtn');
+  btn.disabled = true;
+  try {
+    const res = await apiFetch('/api/courier/auth', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'request_code',
+        account_type: 'merchant',
+        role: 'merchant',
+        email,
+        mobile_number: mobile,
+        business_name: businessName,
+        pickup_zone: pickupZone,
+        pickup_address: pickupAddress,
+        turnstile_token: turnstileToken,
+      }),
+    });
+    if (!res.success) {
+      showToast(res.error || 'Could not send verification code.', false);
+      return;
+    }
+    document.getElementById('verifyTargetEmail').innerText = `${email} (${mobile})`;
+    document.getElementById('stepRequestBox').style.display = 'none';
+    document.getElementById('stepVerifyBox').style.display = 'block';
+    showToast('6-digit code sent.', true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function backToRequestStep() {
+  document.getElementById('stepVerifyBox').style.display = 'none';
+  document.getElementById('stepRequestBox').style.display = 'block';
+}
+
+async function verifyMerchantCode(ev) {
+  ev.preventDefault();
+  const email = document.getElementById('authEmail').value.trim().toLowerCase();
+  const mobile = document.getElementById('authMobile').value.trim();
+  const code = document.getElementById('verifyCodeInput').value.trim();
+
+  const btn = document.getElementById('verifyCodeBtn');
+  btn.disabled = true;
+  try {
+    const res = await apiFetch('/api/courier/auth', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'verify_code', email, mobile_number: mobile, code }),
+    });
+    if (!res.success || !res.session_token) {
+      showToast(res.error || 'Verification failed.', false);
+      return;
+    }
+    sessionToken = res.session_token;
+    currentUser = {
+      account_id: res.account_id,
+      role: res.role,
+      email,
+      mobile_number: mobile,
+      approval_status: res.approval_status,
+      profile: res.profile || null,
+    };
+    localStorage.setItem(STORAGE_TOKEN_KEY, sessionToken);
+    localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(currentUser));
+    showToast('Verified!', true);
+    await enterWorkspace();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function enterWorkspace() {
+  document.getElementById('authSection').style.display = 'none';
+  document.getElementById('merchantWorkspace').style.display = 'flex';
+  document.getElementById('sessionActions').style.display = 'flex';
+  generateAutoSku();
+  await refreshAllMerchantData();
+}
+
+async function refreshAllMerchantData() {
+  const sessRes = await apiFetch('/api/courier/auth?action=session');
+  if (!sessRes.success || !sessRes.authenticated) {
+    logoutMerchant();
+    return;
+  }
+
+  const mRes = await apiFetch('/api/courier/auth?action=merchants');
+  const merchant = mRes.merchants && mRes.merchants[0] ? mRes.merchants[0] : null;
+  if (merchant) {
+    document.getElementById('mIdVal').innerText = merchant.merchant_id;
+    document.getElementById('mBusinessName').value = merchant.business_name || '';
+    document.getElementById('mOwnerName').value = merchant.owner_name || '';
+    document.getElementById('mPickupZone').value = merchant.pickup_zone || 'Rangpur';
+    document.getElementById('pPickupZone').value = merchant.pickup_zone || 'Rangpur';
+    document.getElementById('mWebsiteUrl').value = merchant.website_url || '';
+    document.getElementById('mPickupAddress').value = merchant.pickup_address || '';
+    document.getElementById('mReturnAddress').value = merchant.return_address || '';
+    document.getElementById('mApiPrefix').innerText = merchant.api_key_prefix || 'NOT ISSUED YET';
+    document.getElementById('mRateLimit').innerText = `${merchant.rate_limit_per_hour || 120}/HR`;
+
+    const status = (merchant.approval_status || 'pending').toLowerCase();
+    const badge = document.getElementById('merchantBadge');
+    badge.className = `pill ${status === 'approved' ? 'pill-approved' : 'pill-pending'}`;
+    badge.innerText = status.toUpperCase();
+
+    const apiPill = document.getElementById('apiStatusPill');
+    if (status === 'approved' && Number(merchant.api_enabled) === 1) {
+      apiPill.className = 'pill pill-approved';
+      apiPill.innerText = 'API ACTIVE';
+    } else {
+      apiPill.className = 'pill pill-pending';
+      apiPill.innerText = 'API PENDING APPROVAL';
+    }
+  }
+
+  const [shipRes, prodRes] = await Promise.all([
+    apiFetch('/api/courier/dispatch?action=list'),
+    apiFetch(`/api/products?seller_id=${encodeURIComponent(currentUser?.account_id || '')}&t=${Date.now()}`),
+  ]);
+
+  shipmentsCache = shipRes.shipments || [];
+  merchantProductsCache = prodRes.success ? (prodRes.data || []) : [];
+  renderMerchantShipments();
+  renderMerchantProducts();
+}
+
+async function saveMerchantApplication(ev) {
+  ev.preventDefault();
+  const res = await apiFetch('/api/courier/auth', {
+    method: 'POST',
+    body: JSON.stringify({
+      action: 'apply_merchant',
+      email: currentUser?.email || document.getElementById('authEmail').value.trim().toLowerCase(),
+      mobile_number: currentUser?.mobile_number || document.getElementById('authMobile').value.trim(),
+      business_name: document.getElementById('mBusinessName').value.trim(),
+      owner_name: document.getElementById('mOwnerName').value.trim(),
+      pickup_zone: document.getElementById('mPickupZone').value.trim(),
+      website_url: document.getElementById('mWebsiteUrl').value.trim(),
+      pickup_address: document.getElementById('mPickupAddress').value.trim(),
+      return_address: document.getElementById('mReturnAddress').value.trim(),
+    }),
+  });
+  if (res.success) {
+    showToast('Merchant profile saved.', true);
+    await refreshAllMerchantData();
+  } else {
+    showToast(res.error || 'Could not save profile.', false);
+  }
+}
+
+function compressToWebP(file, maxW = 900, maxH = 900, q = 0.76) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width;
+      let h = img.height;
+      if (w > h && w > maxW) {
+        h = Math.round((h * maxW) / w);
+        w = maxW;
+      } else if (h >= w && h > maxH) {
+        w = Math.round((w * maxH) / h);
+        h = maxH;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      canvas.toBlob((blob) => resolve(blob || file), 'image/webp', q);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}
+
+async function uploadMerchantProductImages(ev) {
+  const files = Array.from(ev.target.files || []);
+  if (!files.length) return;
+  const sku = autoProdSku || generateAutoSku();
+  const folder = `products/${currentUser?.account_id || 'merchant'}/${sku}`;
+  const lbl = document.getElementById('prodUploadLabel');
+  lbl.innerText = 'UPLOADING...';
+
+  for (const file of files) {
+    try {
+      const blob = await compressToWebP(file);
+      const cleanName = (file.name || 'item').replace(/\.[^/.]+$/, '') + '.webp';
+      const resp = await fetch(`${getApiBase()}/api/upload?type=image&folder=${encodeURIComponent(folder)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/webp', 'X-File-Name': cleanName },
+        body: blob,
+      });
+      const data = await resp.json();
+      if (data.success && data.url) {
+        productImages.push(data.url);
+      }
+    } catch (_) {}
+  }
+
+  ev.target.value = '';
+  lbl.innerText = 'UPLOAD PRODUCT IMAGES (WEBP)';
+  renderProductImageThumbs();
+}
+
+function renderProductImageThumbs() {
+  const wrap = document.getElementById('prodImageThumbs');
+  wrap.innerHTML = productImages.map((u, idx) => `
+    <div class="thumb-card">
+      <img src="${u}" alt="Product">
+      <button type="button" class="thumb-del" onclick="productImages.splice(${idx},1);renderProductImageThumbs()">×</button>
+    </div>
+  `).join('');
+}
+
+async function publishMerchantProduct(ev) {
+  ev.preventDefault();
+  if (!productImages.length) {
+    showToast('Upload at least one product image first.', false);
+    return;
+  }
+
+  const rUsd = Number(parseFloat(document.getElementById('prodRetailUsd').value) || 0);
+  if (rUsd <= 0) {
+    showToast('Enter valid USD price.', false);
+    return;
+  }
+
+  const sku = autoProdSku || generateAutoSku();
+  const rBdt = Math.round(rUsd * BDT_RATE);
+  const w1 = Number(parseFloat(document.getElementById('prodWholesale100').value) || 0);
+  const w2 = Number(parseFloat(document.getElementById('prodWholesale300').value) || 0);
+
+  const btn = document.getElementById('pubProdBtn');
+  btn.disabled = true;
+
+  try {
+    const res = await apiFetch('/api/products', {
+      method: 'POST',
+      body: JSON.stringify({
+        seller_id: currentUser?.account_id || 'merchant',
+        seller_email: currentUser?.email || '',
+        sku,
+        product_code: sku,
+        title: document.getElementById('prodTitle').value.trim(),
+        category: document.getElementById('prodCategory').value,
+        upload_mode: document.getElementById('prodMode').value,
+        retail_min_price: rUsd,
+        retail_max_price: rUsd,
+        retail_min_price_bdt: rBdt,
+        retail_max_price_bdt: rBdt,
+        wholesale_min_price: w1,
+        wholesale_max_price: w2,
+        wholesale_min_price_bdt: Math.round(w1 * BDT_RATE),
+        wholesale_max_price_bdt: Math.round(w2 * BDT_RATE),
+        stock: 999,
+        made_to_order: 1,
+        image_url: productImages[0],
+        images_json: JSON.stringify(productImages),
+        discount_rate: String(document.getElementById('prodDiscount').value || '0'),
+        description: document.getElementById('prodDesc').value.trim(),
+      }),
+    });
+
+    if (res.success) {
+      showToast('Product published!', true);
+      document.getElementById('prodTitle').value = '';
+      document.getElementById('prodDesc').value = '';
+      document.getElementById('prodRetailUsd').value = '';
+      productImages = [];
+      renderProductImageThumbs();
+      generateAutoSku();
+      await refreshAllMerchantData();
+    } else {
+      showToast(res.error || 'Publish failed.', false);
+    }
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderMerchantProducts() {
+  document.getElementById('mProductCount').innerText = merchantProductsCache.length;
+  const tbody = document.getElementById('merchantProductsBody');
+  if (!merchantProductsCache.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray);padding:16px">NO PRODUCTS YET</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = merchantProductsCache.map((p) => {
+    const rUsd = Number(parseFloat(p.retail_min_price ?? p.price ?? 0) || 0);
+    const rBdt = Math.round(parseFloat(p.retail_min_price_bdt ?? p.price_bdt ?? rUsd * BDT_RATE) || 0);
+    const pid = p.id || p.sku || p.product_code;
+    return `
+      <tr>
+        <td style="font-family:monospace;color:#fcf6ba">${p.sku || p.product_code || ''}</td>
+        <td><strong>${p.title}</strong></td>
+        <td>${(p.category || '').toUpperCase()}</td>
+        <td>$${rUsd.toFixed(2)} • ৳${rBdt.toLocaleString('en-US')}</td>
+        <td>
+          <button type="button" class="btn-soft" onclick="deleteMerchantProduct('${pid}')"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function deleteMerchantProduct(pid) {
+  const res = await apiFetch(`/api/products?id=${encodeURIComponent(pid)}`, { method: 'DELETE' });
+  if (res.success) {
+    showToast('Product removed.', true);
+    await refreshAllMerchantData();
+  } else {
+    showToast(res.error || 'Delete failed.', false);
+  }
+}
+
+async function createMerchantParcel(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById('genCodeBtn');
+  btn.disabled = true;
+  try {
+    const res = await apiFetch('/api/courier/dispatch', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'create_shipment',
+        order_source: 'merchant_portal',
+        customer_name: document.getElementById('pCustomerName').value.trim(),
+        customer_phone: document.getElementById('pCustomerPhone').value.trim(),
+        pickup_zone: document.getElementById('pPickupZone').value.trim(),
+        delivery_zone: document.getElementById('pDeliveryZone').value.trim(),
+        cod_amount: Number(document.getElementById('pCodAmount').value || 0),
+        items_summary: document.getElementById('pItemsSummary').value.trim(),
+        shipping_address: document.getElementById('pAddress').value.trim(),
+      }),
+    });
+    if (!res.success) {
+      showToast(res.error || 'Could not generate code.', false);
+      return;
+    }
+    renderActiveQrCard({
+      tracking_code: res.tracking_code,
+      route_type: res.route_type,
+      customer_name: document.getElementById('pCustomerName').value.trim(),
+      customer_phone: document.getElementById('pCustomerPhone').value.trim(),
+      is_locked: 0,
+    });
+    document.getElementById('createParcelForm').reset();
+    document.getElementById('pPickupZone').value = document.getElementById('mPickupZone').value || 'Rangpur';
+    document.getElementById('pDeliveryZone').value = document.getElementById('mPickupZone').value || 'Rangpur';
+    showToast(`Code generated: ${res.tracking_code}`, true);
+    await refreshAllMerchantData();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderActiveQrCard(item) {
+  currentDraftCode = item.tracking_code;
+  document.getElementById('activeQrCard').style.display = 'flex';
+  document.getElementById('activeTrackingCode').innerText = item.tracking_code;
+  document.getElementById('activeRouteBadge').innerText = `ROUTE: ${(item.route_type || 'local').toUpperCase()}`;
+  document.getElementById('activeCustomerSummary').innerText = `${item.customer_name || ''} • ${item.customer_phone || ''}`;
+
+  const qrBox = document.getElementById('qrCanvasContainer');
+  qrBox.innerHTML = '';
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(qrBox, {
+      text: item.tracking_code,
+      width: 96,
+      height: 96,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M,
+    });
+  }
+
+  const lockBtn = document.getElementById('lockParcelBtn');
+  lockBtn.disabled = Number(item.is_locked) === 1;
+  lockBtn.innerHTML = Number(item.is_locked) === 1
+    ? '<i class="fa-solid fa-lock"></i> LOCKED &amp; DISPATCHED'
+    : '<i class="fa-solid fa-lock"></i> LOCK &amp; SEND TO MANAGER';
+}
+
+async function lockAndDispatchActiveParcel(codeOverride = '') {
+  const targetCode = codeOverride || currentDraftCode;
+  if (!targetCode) return;
+  const res = await apiFetch('/api/courier/dispatch', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'lock_dispatch', tracking_code: targetCode }),
+  });
+  if (res.success) {
+    showToast(`${targetCode} locked and sent to Manager.`, true);
+    await refreshAllMerchantData();
+  } else {
+    showToast(res.error || 'Could not lock parcel.', false);
+  }
+}
+
+function renderMerchantShipments() {
+  const lockedCount = shipmentsCache.filter((s) => Number(s.is_locked) === 1 && s.current_status !== 'delivered').length;
+  const deliveredCount = shipmentsCache.filter((s) => s.current_status === 'delivered').length;
+  document.getElementById('mLockedParcels').innerText = lockedCount;
+  document.getElementById('mDeliveredParcels').innerText = deliveredCount;
+
+  const tbody = document.getElementById('merchantShipmentsBody');
+  if (!shipmentsCache.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--gray);padding:16px">NO PARCELS YET</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = shipmentsCache.map((s) => {
+    const isLocked = Number(s.is_locked) === 1;
+    const holderText = s.current_holder_name ? `${s.current_holder_name} (${s.current_holder_role || ''})` : 'Unassigned';
+    return `
+      <tr>
+        <td style="font-family:monospace;font-weight:800;color:#fcf6ba">${s.tracking_code}</td>
+        <td><strong>${s.customer_name}</strong><div style="font-size:0.6rem;color:var(--gray)">${s.customer_phone}</div></td>
+        <td><span class="pill pill-draft">${(s.route_type || 'local').toUpperCase()}</span></td>
+        <td style="font-weight:700">৳${Number(s.cod_amount || 0).toFixed(0)}</td>
+        <td>
+          <span class="pill ${isLocked ? 'pill-locked' : 'pill-draft'}">${s.current_status}</span>
+          <div style="font-size:0.6rem;color:#9ca3af;margin-top:2px">Holder: ${holderText}</div>
+        </td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn-soft" onclick='renderActiveQrCard(${JSON.stringify(s).replace(/'/g, "&#39;")})'><i class="fa-solid fa-qrcode"></i> QR</button>
+          ${!isLocked ? `<button type="button" class="btn-pink" onclick="lockAndDispatchActiveParcel('${s.tracking_code}')"><i class="fa-solid fa-lock"></i> LOCK</button>` : ''}
+          <button type="button" class="btn-soft" onclick="openChatModal('${s.tracking_code}')"><i class="fa-solid fa-comment-dots"></i> CHAT</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function openChatModal(code) {
+  activeChatCode = code;
+  document.getElementById('chatTrackingCode').innerText = code;
+  document.getElementById('chatModal').classList.add('open');
+  await loadChatMessages();
+}
+
+function closeChatModal() {
+  document.getElementById('chatModal').classList.remove('open');
+  activeChatCode = '';
+}
+
+async function loadChatMessages() {
+  if (!activeChatCode) return;
+  const listEl = document.getElementById('chatMessagesList');
+  const res = await apiFetch(`/api/courier/dispatch?action=messages&tracking_code=${encodeURIComponent(activeChatCode)}`);
+  const msgs = res.messages || [];
+  if (!msgs.length) {
+    listEl.innerHTML = '<div style="font-size:0.7rem;color:var(--gray);text-transform:none">No messages yet. Send a note to the Manager.</div>';
+    return;
+  }
+  const myId = currentUser?.account_id || '';
+  listEl.innerHTML = msgs.map((m) => `
+    <div class="chat-msg ${m.sender_id === myId ? 'mine' : ''}">
+      <div style="font-size:0.56rem;color:var(--gray);margin-bottom:2px;font-weight:700">${m.sender_name} (${m.sender_role})</div>
+      <div>${m.message_text}</div>
+    </div>
+  `).join('');
+  listEl.scrollTop = listEl.scrollHeight;
+}
+
+async function sendParcelMessage(ev) {
+  ev.preventDefault();
+  if (!activeChatCode) return;
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const res = await apiFetch('/api/courier/dispatch', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'send_message', tracking_code: activeChatCode, message_text: text }),
+  });
+  if (res.success) {
+    input.value = '';
+    await loadChatMessages();
+  } else {
+    showToast(res.error || 'Message failed.', false);
+  }
+}
+
+function logoutMerchant() {
+  localStorage.removeItem(STORAGE_TOKEN_KEY);
+  localStorage.removeItem(STORAGE_USER_KEY);
+  sessionToken = '';
+  currentUser = null;
+  document.getElementById('merchantWorkspace').style.display = 'none';
+  document.getElementById('sessionActions').style.display = 'none';
+  document.getElementById('authSection').style.display = 'block';
+  backToRequestStep();
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const savedUser = localStorage.getItem(STORAGE_USER_KEY);
+  if (savedUser) {
+    try { currentUser = JSON.parse(savedUser); } catch (_) {}
+  }
+  if (sessionToken) {
+    const check = await apiFetch('/api/courier/auth?action=session');
+    if (check.success && check.authenticated) {
+      currentUser = Object.assign({}, currentUser, check.user);
+      await enterWorkspace();
+      return;
+    }
+    logoutMerchant();
+  }
+});
+</script>
+</body>
+</html>
