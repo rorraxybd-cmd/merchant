@@ -505,9 +505,9 @@ export async function onRequest(context) {
 
           if (!merchant) {
             const newMerchantId = `MRC-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-            const businessName = String(body.business_name || "").trim().slice(0, 120);
-            const ownerName = String(body.owner_name || email.split("@")[0]).trim().slice(0, 100);
-            const pickupAddress = String(body.pickup_address || "").trim().slice(0, 250);
+            const businessName = String(body.business_name || "Pending Business").trim().slice(0, 120);
+            const ownerName = String(body.owner_name || email.split("@")[0] || "Pending Owner").trim().slice(0, 100);
+            const pickupAddress = String(body.pickup_address || "Pending Pickup Address").trim().slice(0, 250);
             const returnAddress = String(body.return_address || pickupAddress).trim().slice(0, 250);
             const pickupZone = String(body.pickup_zone || "Rangpur").trim().slice(0, 60);
 
