@@ -1,16 +1,3 @@
-/**
- * RORRAXY COURIER & MERCHANT AUTHENTICATION API
- * Endpoint: /api/courier/auth
- *
- * Responsibilities:
- *  1. Verification (Email + Mobile Number + Cloudflare Turnstile + 6-Digit Code)
- *     for Managers, Riders, Drivers/Trucks, Merchants & Sellers.
- *  2. SHA-256 hashing for verification codes, session bearer tokens, and merchant API keys.
- *  3. Role & session verification helper for downstream courier endpoints.
- *  4. Merchant onboarding application & Admin approval / API Key issuance.
- *  5. Admin commission rate configuration (fixed or percentage) for staff.
- */
-
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
