@@ -572,6 +572,38 @@ select:-webkit-autofill {
   display: inline-flex;
 }
 
+.code-badge-box {
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.code-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 800;
+  color: #fcf6ba;
+  letter-spacing: 1px;
+}
+
+.api-code-pre {
+  background: #050509;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #d6f5d6;
+  overflow-x: auto;
+  text-transform: none;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
 .seller-bottom-nav {
   position: fixed;
   bottom: 0;
@@ -793,19 +825,56 @@ select:-webkit-autofill {
             <label class="shimmer-text">PICKUP ADDRESS<span class="req-star">*</span></label>
             <input type="text" class="form-control" id="pickupAddress" placeholder="House, Road, Area, Thana" required>
           </div>
+          <div class="form-group full-width">
+            <label class="shimmer-text">WEBSITE / FACEBOOK PAGE (OPTIONAL)</label>
+            <input type="text" class="form-control" id="merchantWebsite" placeholder="https://yourstore.com or Facebook page">
+          </div>
         </div>
         <button type="submit" id="saveMerchantBtn" class="btn-gold" style="width:100%;margin-top:8px">CONTINUE <i class="fa-solid fa-arrow-right"></i></button>
         <button type="button" id="cancelEditBtn" class="btn-secondary" style="width:100%;margin-top:6px;display:none" onclick="cancelEditMode()">CANCEL</button>
       </form>
+
+      <!-- MERCHANT API KEY & INTEGRATION SECTION -->
+      <div id="merchantApiSection" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.06)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span style="font-size:.72rem;font-weight:800;color:var(--gold-solid)"><i class="fa-solid fa-code"></i> MERCHANT WEBSITE API</span>
+          <button type="button" class="btn-secondary" onclick="copyApiSnippet()"><i class="fa-regular fa-copy"></i> COPY SNIPPET</button>
+        </div>
+        <p style="font-size:.66rem;color:var(--gray);text-transform:none;margin-top:4px">
+          Connect your external website using <span class="code-mono">X-API-Key</span> to auto-create courier shipments &amp; tracking codes.
+        </p>
+        <pre id="apiSnippetBox" class="api-code-pre">POST /api/courier/dispatch
+Headers: X-API-Key: rrx_live_your_key
+Body: {
+  "action": "api_create_shipment",
+  "customer_name": "Customer Name",
+  "customer_phone": "01700000000",
+  "delivery_zone": "Rangpur",
+  "shipping_address": "Full Address",
+  "cod_amount": 850
+}</pre>
+      </div>
     </div>
   </div>
 
-  <!-- VIEW 2: PARCELS & QR DISPATCH -->
+  <!-- VIEW 2: DATA ENTRY, PARCELS & QR DISPATCH -->
   <div id="view-parcels" class="app-view">
     <div class="info-card">
-      <div class="info-card-title"><span><i class="fa-solid fa-qrcode"></i> CREATE PARCEL</span></div>
+      <div class="info-card-title"><span><i class="fa-solid fa-pen-to-square"></i> COURIER DATA ENTRY &amp; CODE</span></div>
       <form id="createParcelForm" onsubmit="createMerchantParcel(event)">
         <div class="form-grid">
+          <div class="form-group">
+            <label>SALE SOURCE</label>
+            <select class="form-select" id="pOrderSource">
+              <option value="merchant_portal">FACEBOOK / SOCIAL / DIRECT</option>
+              <option value="retail">WEBSITE / SHIPPING ORDER</option>
+              <option value="wholesale">WHOLESALE ORDER</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>PRODUCT / ITEMS NOTE</label>
+            <input type="text" class="form-control" id="pItemsSummary" placeholder="e.g. 1x Watch, 1x Shirt">
+          </div>
           <div class="form-group">
             <label>CUSTOMER NAME<span class="req-star">*</span></label>
             <input type="text" class="form-control" id="pCustomerName" placeholder="Customer Name" required>
@@ -836,26 +905,30 @@ select:-webkit-autofill {
             <input type="text" class="form-control" id="pAddress" placeholder="Full Customer Address" required>
           </div>
         </div>
-        <button type="submit" id="genCodeBtn" class="btn-gold" style="width:100%">GENERATE QR CODE <i class="fa-solid fa-barcode"></i></button>
+        <button type="submit" id="genCodeBtn" class="btn-gold" style="width:100%">GENERATE PARCEL CODE &amp; QR <i class="fa-solid fa-barcode"></i></button>
       </form>
 
       <div id="activeQrCard" class="qr-label-card" style="display:none">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <div id="qrCanvasContainer" class="qr-box-white"></div>
           <div>
-            <div id="activeTrackingCode" style="font-size:1.1rem;font-weight:800;color:#fcf6ba;font-family:monospace">RRX-0000-000000</div>
+            <div style="font-size:.58rem;color:var(--gray)">WRITE THIS CODE ON PARCEL:</div>
+            <div id="activeTrackingCode" class="code-mono" style="font-size:1.1rem">RRX-0000-000000</div>
             <div id="activeCustomerSummary" style="font-size:.7rem;color:#e5e7eb;text-transform:none;margin-top:3px"></div>
           </div>
         </div>
-        <button type="button" id="lockParcelBtn" class="btn-pink" onclick="lockAndDispatchActiveParcel()"><i class="fa-solid fa-lock"></i> LOCK &amp; DISPATCH</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-secondary" onclick="copyActiveCode()"><i class="fa-regular fa-copy"></i> COPY CODE</button>
+          <button type="button" id="lockParcelBtn" class="btn-pink" onclick="lockAndDispatchActiveParcel()"><i class="fa-solid fa-lock"></i> LOCK &amp; DISPATCH</button>
+        </div>
       </div>
     </div>
 
     <div class="info-card">
-      <div class="info-card-title"><span><i class="fa-solid fa-boxes-packing"></i> PARCEL LIST</span></div>
+      <div class="info-card-title"><span><i class="fa-solid fa-boxes-packing"></i> PARCEL LEDGER</span></div>
       <div class="table-responsive">
         <table class="seller-table">
-          <thead><tr><th>CODE</th><th>CUSTOMER</th><th>COD</th><th>STATUS</th><th>ACTION</th></tr></thead>
+          <thead><tr><th>PARCEL CODE</th><th>CUSTOMER</th><th>COD</th><th>STATUS</th><th>ACTION</th></tr></thead>
           <tbody id="merchantShipmentsBody"><tr><td colspan="5" style="text-align:center;padding:16px;color:var(--gray)">NO PARCELS YET</td></tr></tbody>
         </table>
       </div>
@@ -944,15 +1017,15 @@ select:-webkit-autofill {
         </table>
       </div>
     </div>
-  </div>
-
-  <!-- VIEW 5: HOME DASHBOARD -->
+  <!-- VIEW 5: HOME DASHBOARD (A-Z COURIER ACCOUNTS) -->
   <div id="view-dashboard" class="app-view">
     <section class="stats-grid">
-      <div class="stat-card"><h3>MERCHANT ID</h3><div class="value gold-title" id="mIdVal" style="font-size:.95rem">--</div></div>
-      <div class="stat-card"><h3>PRODUCTS</h3><div class="value gold-title" id="mProductCount">0</div></div>
-      <div class="stat-card"><h3>LOCKED PARCELS</h3><div class="value" id="mLockedParcels" style="color:#fcf6ba">0</div></div>
+      <div class="stat-card"><h3>TOTAL PARCELS</h3><div class="value gold-title" id="mTotalParcels">0</div></div>
       <div class="stat-card"><h3>DELIVERED</h3><div class="value" id="mDeliveredParcels" style="color:#4ade80">0</div></div>
+      <div class="stat-card"><h3>RETURNED</h3><div class="value" id="mReturnedParcels" style="color:#ff6b6b">0</div></div>
+      <div class="stat-card"><h3>ACTIVE / LOCKED</h3><div class="value" id="mLockedParcels" style="color:#fcf6ba">0</div></div>
+      <div class="stat-card"><h3>DELIVERED COD (BDT)</h3><div class="value" id="mDeliveredCod" style="color:#4ade80;font-size:1rem">৳0</div></div>
+      <div class="stat-card"><h3>MERCHANT ID</h3><div class="value gold-title" id="mIdVal" style="font-size:.9rem">--</div></div>
     </section>
   </div>
 </div>
@@ -1277,17 +1350,38 @@ function switchTab(tabName){
   if(nav)nav.classList.add('active');
 
   const titles={
-    settings:'MERCHANT SETTINGS',
-    parcels:'PARCELS & QR',
+    settings:'MERCHANT SETTINGS & API',
+    parcels:'DATA ENTRY & PARCELS',
     upload:'UPLOAD PRODUCT',
     list:'PRODUCT LIST',
-    dashboard:'MERCHANT HOME'
+    dashboard:'COURIER ACCOUNTS'
   };
   document.getElementById('mainPortalTitle').innerText=titles[tabName]||'MERCHANT PORTAL';
 
   if(tabName==='upload')generateAutoSku();
   if(tabName==='list'||tabName==='dashboard'||tabName==='parcels')syncWorkspaceData();
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyTextToClipboard(text,label='Copied!'){
+  if(!text)return;
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{document.execCommand('copy');showToast(label,true);}catch(_){showToast('Copy failed',false);}
+  document.body.removeChild(ta);
+}
+
+function copyActiveCode(){
+  copyTextToClipboard(currentDraftCode,'Parcel code copied!');
+}
+
+function copyApiSnippet(){
+  const txt=document.getElementById('apiSnippetBox')?.innerText||'';
+  copyTextToClipboard(txt,'API snippet copied!');
 }
 
 async function syncWorkspaceData(){
@@ -1467,7 +1561,8 @@ async function createMerchantParcel(ev){
       method:'POST',
       body:JSON.stringify({
         action:'create_shipment',
-        order_source:'merchant_portal',
+        order_source:document.getElementById('pOrderSource').value||'merchant_portal',
+        items_summary:document.getElementById('pItemsSummary').value.trim()||'Merchant Parcel',
         customer_name:document.getElementById('pCustomerName').value.trim(),
         customer_phone:document.getElementById('pCustomerPhone').value.trim(),
         pickup_zone:mData.pickup_zone||'Rangpur',
@@ -1477,7 +1572,7 @@ async function createMerchantParcel(ev){
       })
     });
     if(!res.success){
-      showToast(res.error||'Could not generate QR.',false);
+      showToast(res.error||'Could not generate code.',false);
       return;
     }
     currentDraftCode=res.tracking_code;
@@ -1490,7 +1585,7 @@ async function createMerchantParcel(ev){
       new QRCode(qrBox,{text:res.tracking_code,width:90,height:90,colorDark:'#000',colorLight:'#fff'});
     }
     document.getElementById('createParcelForm').reset();
-    showToast('QR generated!',true);
+    showToast('Parcel code & QR ready!',true);
     await syncWorkspaceData();
   }finally{
     btn.disabled=false;
@@ -1511,10 +1606,17 @@ async function lockAndDispatchActiveParcel(codeOverride=''){
 }
 
 function renderMerchantShipments(){
-  const lockedCount=shipmentsCache.filter(s=>Number(s.is_locked)===1&&s.current_status!=='delivered').length;
-  const deliveredCount=shipmentsCache.filter(s=>s.current_status==='delivered').length;
+  const totalCount=shipmentsCache.length;
+  const deliveredList=shipmentsCache.filter(s=>s.current_status==='delivered');
+  const returnedCount=shipmentsCache.filter(s=>String(s.current_status||'').includes('return')).length;
+  const lockedCount=shipmentsCache.filter(s=>Number(s.is_locked)===1&&s.current_status!=='delivered'&&!String(s.current_status||'').includes('return')).length;
+  const deliveredCod=deliveredList.reduce((acc,s)=>acc+Number(s.cod_amount||0),0);
+
+  document.getElementById('mTotalParcels').innerText=totalCount;
+  document.getElementById('mDeliveredParcels').innerText=deliveredList.length;
+  document.getElementById('mReturnedParcels').innerText=returnedCount;
   document.getElementById('mLockedParcels').innerText=lockedCount;
-  document.getElementById('mDeliveredParcels').innerText=deliveredCount;
+  document.getElementById('mDeliveredCod').innerText=`৳${deliveredCod.toLocaleString('en-US')}`;
 
   const tbody=document.getElementById('merchantShipmentsBody');
   if(!shipmentsCache.length){
@@ -1525,7 +1627,7 @@ function renderMerchantShipments(){
     const isLocked=Number(s.is_locked)===1;
     return `
       <tr>
-        <td style="font-family:monospace;color:#fcf6ba;font-weight:800">${s.tracking_code}</td>
+        <td class="code-mono">${s.tracking_code}</td>
         <td><strong>${s.customer_name}</strong><div style="font-size:.6rem;color:var(--gray)">${s.customer_phone}</div></td>
         <td>৳${Number(s.cod_amount||0).toFixed(0)}</td>
         <td><span class="status-pill ${isLocked?'approved':'pending'}">${s.current_status}</span></td>
